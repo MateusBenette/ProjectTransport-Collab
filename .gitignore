@@ -1,0 +1,12 @@
+# Arquivos do Windows
+Thumbs.db
+Desktop.ini
+
+# Arquivos temporários
+*.log
+*.tmp
+*.swp
+
+# Pasta de configuração
+.vscode/
+.idea/
