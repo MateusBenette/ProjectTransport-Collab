@@ -1,5 +1,6 @@
 'use strict';
 
+const MockDatabase = require('./MockDatabase'); // MOCK - Injeção de banco de dados simulado
 const Database = require('./Database');
 
 // Repositories
