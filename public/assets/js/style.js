@@ -1,54 +1,49 @@
 // ==================================================
-// MODO TESTE — DADOS FALSOS PARA FUNCIONAR NO GITHUB
-// Quando a API estiver no ar, muda MOCK para false
+// MOCK NO NAVEGADOR — FUNCIONA NO GITHUB PAGES!
 // ==================================================
-const MOCK = true; 
+const MOCK = true;
 
-const DADOS_TESTE = {
-  '/api/dashboard/resumo': {
-    cargas_em_transporte: 8,
-    cargas_realizadas: 145,
-    atrasos: 2,
-    total_clientes: 32
+const DADOS = {
+  '/api/dashboard': {
+    solicitadas: 1, coletadas: 1, em_transporte: 2, entregues: 1, atrasadas: 1, canceladas: 0,
+    motoristas_disponiveis: 1, veiculos_disponiveis: 1
   },
-  '/api/cargas/em-transporte': [
-    {id:1, descricao:'20 Paletes', status:'EM_TRANSPORTE', origem:'São Paulo/SP', destino:'Rio de Janeiro/RJ'},
-    {id:2, descricao:'Caixas diversas', status:'COLETADO', origem:'Campinas/SP', destino:'Belo Horizonte/MG'}
-  ],
-  '/api/cargas/atrasadas': [
-    {id:3, descricao:'Carga com atraso', origem:'Porto Alegre/RS', destino:'Curitiba/PR', atraso_horas:3}
+  '/api/cargas': [
+    {id_carga:3, cliente:'Distribuidora Alpha Ltda', descricao:'20 paletes de eletrônicos', peso_kg:'1200.50', origem_cidade:'São Paulo', destino_cidade:'Curitiba', motorista:'João Pereira', veiculo:'ABC1D23', data_entrega_prevista:'2026-08-29', dias_atraso:0},
+    {id_carga:4, cliente:'Comércio Beta S.A.', descricao:'Peças de reposição urgentes', peso_kg:'400.00', origem_cidade:'Rio de Janeiro', destino_cidade:'Belo Horizonte', motorista:'Carla Souza', veiculo:'XYZ9K88', data_entrega_prevista:'2026-08-25', dias_atraso:3}
   ],
   '/api/clientes': [
-    {id:1, razao_social:'Empresa Alpha', cnpj:'12.345.678/0001-99', cidade:'São Paulo/SP'},
-    {id:2, razao_social:'Transportadora Beta', cnpj:'98.765.432/0001-10', cidade:'Rio de Janeiro/RJ'}
+    {id_cliente:1, razao_social:'Distribuidora Alpha Ltda', cnpj:'12.345.678/0001-90', cidade:'São Paulo', estado:'SP', ativo:1},
+    {id_cliente:2, razao_social:'Comércio Beta S.A.', cnpj:'98.765.432/0001-10', cidade:'Rio de Janeiro', estado:'RJ', ativo:1}
   ],
   '/api/motoristas': [
-    {id:1, nome:'João Silva', cnh:'12345678901', categoria:'E', status:'DISPONIVEL'},
-    {id:2, nome:'Maria Santos', cnh:'98765432100', categoria:'E', status:'EM_TRANSPORTE'}
+    {id_motorista:1, nome_completo:'João Pereira', cnh:'01234567890', categoria_cnh:'E', status:'EM_VIAGEM'},
+    {id_motorista:2, nome_completo:'Carla Souza', cnh:'09876543210', categoria_cnh:'D', status:'EM_VIAGEM'},
+    {id_motorista:3, nome_completo:'Marcos Lima', cnh:'05647382910', categoria_cnh:'E', status:'DISPONIVEL'}
   ],
   '/api/veiculos': [
-    {id:1, placa:'ABC-1234', modelo:'Volvo FH', tipo:'Caminhão', capacidade_kg:28000, status:'DISPONIVEL'},
-    {id:2, placa:'XYZ-9876', modelo:'Mercedes Sprinter', tipo:'Van', capacidade_kg:3500, status:'EM_USO'}
+    {id_veiculo:1, placa:'ABC1D23', modelo:'Volvo FH 540', tipo:'CAMINHAO', status:'EM_VIAGEM'},
+    {id_veiculo:2, placa:'XYZ9K88', modelo:'Renault Master', tipo:'VAN', status:'EM_VIAGEM'},
+    {id_veiculo:3, placa:'JKL4M56', modelo:'Scania R450', tipo:'CAMINHAO', status:'DISPONIVEL'}
   ],
-  '/api/agenda/por-data': [
-    {id:1, tipo:'COLETA', data:'2026-08-29', horario:'08:00', endereco:'Av. Industrial, 500 - SP', status:'PENDENTE'},
-    {id:2, tipo:'ENTREGA', data:'2026-08-29', horario:'14:00', endereco:'Rua Comercial, 120 - RJ', status:'PENDENTE'}
+  '/api/agenda': [
+    {id_agenda:1, data:'2026-08-28', tipo:'TRAJETO', horario_previsto:'13:00:00', concluido:0, observacao:'Checkpoint intermediário da rota.'}
   ]
 };
 
-// Intercepta as chamadas e devolve dados falsos
 const fetchOriginal = window.fetch;
 window.fetch = async function(url, ...opcoes) {
-  if (MOCK && typeof url === 'string') {
-    for (const [caminho, resposta] of Object.entries(DADOS_TESTE)) {
-      if (url.includes(caminho)) {
-        console.log('[✅ DADO DE TESTE]', caminho);
-        return new Response(JSON.stringify(resposta), { ok: true });
-      }
+  if (!MOCK) return fetchOriginal(url, ...opcoes);
+  if (typeof url !== 'string') return fetchOriginal(url, ...opcoes);
+  
+  for (const [caminho, resposta] of Object.entries(DADOS)) {
+    if (url.includes(caminho)) {
+      console.log('[✅ MOCK NAVEGADOR]', caminho);
+      return new Response(JSON.stringify(resposta), {ok:true});
     }
   }
-  console.log('[🌐 API REAL]', url);
-  return fetchOriginal(url, ...opcoes);
+  
+  return new Response(JSON.stringify([]), {ok:true});
 };
 // ==================================================
 
