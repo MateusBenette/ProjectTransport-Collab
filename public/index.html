@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRACK · Painel de Operações</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314181F'/%3E%3Cpath d='M7 20V11h10l6 5v4h-3' stroke='%23FF7A1A' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='22' r='2' fill='%23FF7A1A'/%3E%3Ccircle cx='23' cy='22' r='2' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="modulepreload" href="./assets/js/style.js">
+</head>
+<body>
+
+  <!-- Ticker: elemento-assinatura, sempre visível, atualizado em segundo plano -->
+  <div class="ticker" id="ticker" aria-label="Últimas movimentações de carga">
+    <div class="ticker-track" id="ticker-track">
+      <span class="ticker-item muted">Carregando movimentações…</span>
+    </div>
+  </div>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">TR</span>
+        <div>
+          <div class="brand-name">TRACK</div>
+          <div class="brand-sub">painel de operações</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-group">
+          <p class="nav-eyebrow">Visão geral</p>
+          <a class="nav-link" href="#/dashboard" data-route="dashboard">
+            <svg viewBox="0 0 24 24" class="nav-icon"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg>
+            Painel
+          </a>
+          <a class="nav-link" href="#/rastreio" data-route="rastreio">
+            <svg viewBox="0 0 24 24" class="nav-icon"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.3" y1="15.3" x2="20.5" y2="20.5"/></svg>
+            Rastreio
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-eyebrow">Operação</p>
+          <a class="nav-link" href="#/cargas" data-route="cargas">
+            <svg viewBox="0 0 24 24" class="nav-icon"><path d="M4 8l8-4 8 4-8 4-8-4Z"/><path d="M4 8v8l8 4 8-4V8"/><path d="M12 12v8"/></svg>
+            Cargas
+          </a>
+          <a class="nav-link" href="#/agenda" data-route="agenda">
+            <svg viewBox="0 0 24 24" class="nav-icon"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>
+            Agenda
+          </a>
+          <a class="nav-link" href="#/rotas" data-route="rotas">
+            <svg viewBox="0 0 24 24" class="nav-icon"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M6 15.8V13a4 4 0 0 1 4-4h4a4 4 0 0 0 4-4"/></svg>
+            Rotas
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-eyebrow">Cadastros</p>
+          <a class="nav-link" href="#/clientes" data-route="clientes">
+            <svg viewBox="0 0 24 24" class="nav-icon"><rect x="5" y="3.5" width="10" height="17" rx="1"/><line x1="8" y1="7" x2="12" y2="7"/><line x1="8" y1="10.3" x2="12" y2="10.3"/><line x1="8" y1="13.6" x2="12" y2="13.6"/><path d="M15 9h4v11.5h-4"/></svg>
+            Clientes
+          </a>
+          <a class="nav-link" href="#/motoristas" data-route="motoristas">
+            <svg viewBox="0 0 24 24" class="nav-icon"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c0-1.8 1.4-3 3-3s3 1.2 3 3"/><line x1="14.5" y1="9.5" x2="18" y2="9.5"/><line x1="14.5" y1="13" x2="18" y2="13"/></svg>
+            Motoristas
+          </a>
+          <a class="nav-link" href="#/veiculos" data-route="veiculos">
+            <svg viewBox="0 0 24 24" class="nav-icon"><path d="M3 15.5V10l2-4h7l3 4h4l2 3v2.5"/><line x1="3" y1="15.5" x2="21" y2="15.5"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+            Veículos
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <span class="build-tag">TRACK · API local</span>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-date" id="topbar-date">—</div>
+
+        <form class="quick-track" id="quick-track">
+          <svg viewBox="0 0 24 24" class="quick-track-icon"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.3" y1="15.3" x2="20.5" y2="20.5"/></svg>
+          <input type="text" name="codigo" placeholder="Rastrear carga por código…" autocomplete="off">
+        </form>
+
+        <div class="topbar-clock" id="topbar-clock">--:--:--</div>
+      </header>
+
+      <main class="view" id="view">
+        <div class="skeleton" style="height:32px;width:220px;margin-bottom:22px"></div>
+        <div class="kpi-grid">
+          <div class="skeleton" style="height:96px"></div>
+          <div class="skeleton" style="height:96px"></div>
+          <div class="skeleton" style="height:96px"></div>
+          <div class="skeleton" style="height:96px"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./assets/js/style.js"></script>
+</body>
+</html>
