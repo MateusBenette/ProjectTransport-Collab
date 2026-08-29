@@ -1,3 +1,57 @@
+// ==================================================
+// MODO TESTE — DADOS FALSOS PARA FUNCIONAR NO GITHUB
+// Quando a API estiver no ar, muda MOCK para false
+// ==================================================
+const MOCK = true; 
+
+const DADOS_TESTE = {
+  '/api/dashboard/resumo': {
+    cargas_em_transporte: 8,
+    cargas_realizadas: 145,
+    atrasos: 2,
+    total_clientes: 32
+  },
+  '/api/cargas/em-transporte': [
+    {id:1, descricao:'20 Paletes', status:'EM_TRANSPORTE', origem:'São Paulo/SP', destino:'Rio de Janeiro/RJ'},
+    {id:2, descricao:'Caixas diversas', status:'COLETADO', origem:'Campinas/SP', destino:'Belo Horizonte/MG'}
+  ],
+  '/api/cargas/atrasadas': [
+    {id:3, descricao:'Carga com atraso', origem:'Porto Alegre/RS', destino:'Curitiba/PR', atraso_horas:3}
+  ],
+  '/api/clientes': [
+    {id:1, razao_social:'Empresa Alpha', cnpj:'12.345.678/0001-99', cidade:'São Paulo/SP'},
+    {id:2, razao_social:'Transportadora Beta', cnpj:'98.765.432/0001-10', cidade:'Rio de Janeiro/RJ'}
+  ],
+  '/api/motoristas': [
+    {id:1, nome:'João Silva', cnh:'12345678901', categoria:'E', status:'DISPONIVEL'},
+    {id:2, nome:'Maria Santos', cnh:'98765432100', categoria:'E', status:'EM_TRANSPORTE'}
+  ],
+  '/api/veiculos': [
+    {id:1, placa:'ABC-1234', modelo:'Volvo FH', tipo:'Caminhão', capacidade_kg:28000, status:'DISPONIVEL'},
+    {id:2, placa:'XYZ-9876', modelo:'Mercedes Sprinter', tipo:'Van', capacidade_kg:3500, status:'EM_USO'}
+  ],
+  '/api/agenda/por-data': [
+    {id:1, tipo:'COLETA', data:'2026-08-29', horario:'08:00', endereco:'Av. Industrial, 500 - SP', status:'PENDENTE'},
+    {id:2, tipo:'ENTREGA', data:'2026-08-29', horario:'14:00', endereco:'Rua Comercial, 120 - RJ', status:'PENDENTE'}
+  ]
+};
+
+// Intercepta as chamadas e devolve dados falsos
+const fetchOriginal = window.fetch;
+window.fetch = async function(url, ...opcoes) {
+  if (MOCK && typeof url === 'string') {
+    for (const [caminho, resposta] of Object.entries(DADOS_TESTE)) {
+      if (url.includes(caminho)) {
+        console.log('[✅ DADO DE TESTE]', caminho);
+        return new Response(JSON.stringify(resposta), { ok: true });
+      }
+    }
+  }
+  console.log('[🌐 API REAL]', url);
+  return fetchOriginal(url, ...opcoes);
+};
+// ==================================================
+
 'use strict';
 
 /*
