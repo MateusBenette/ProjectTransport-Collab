@@ -45,10 +45,20 @@ const RastreioController = require('../controllers/RastreioController');
  * A aplicacao (app.js/routes) so enxerga `kernel.controllers.*`.
  */
 class Kernel {
+  /* KELNEL WITH REAL DATABASE
   constructor(config) {
     this.config = config;
     this.db = Database.getInstance(config.database);
 
+    this.repositories = this._buildRepositories(this.db);
+    this.services = this._buildServices(this.repositories, this.db);
+    this.controllers = this._buildControllers(this.services);
+  }*/
+
+    constructor(config) {
+    this.config = config;
+    // LINHA TROCADA: usa banco falso se useMockDb for true
+    this.db = config.useMockDb ? new MockDatabase() : Database.getInstance(config.database);
     this.repositories = this._buildRepositories(this.db);
     this.services = this._buildServices(this.repositories, this.db);
     this.controllers = this._buildControllers(this.services);
